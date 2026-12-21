@@ -20,7 +20,7 @@ import pytest
 import typer
 
 try:
-    import click  # ty: ignore[unresolved-import]
+    import click  # ty: ignore[import-not-found]
 except ImportError:
     # from typer version 0.26.0 click is no longer a dependency, but included in typer
     import typer._click as click
