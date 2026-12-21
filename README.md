@@ -20,6 +20,7 @@ event handlers for setting up and tearing down async resources.
   `from async_typer import Option, Argument, echo, ...` works without a
   second import line. A test asserts the re-export list matches the targeted
   typer release exactly, so it cannot silently drift.
+- **Run async tests** — use `AsyncCliRunner` to test commands from async test functions
 
 ## Installation
 
@@ -114,6 +115,23 @@ async def fetch(url: str) -> None:
 
 The shutdown handler runs even if the command raises — use it to release
 resources unconditionally.
+
+## Testing your code
+
+For testing async-typer applications from sync test methods, [Typer's CliRunner](https://typer.tiangolo.com/tutorial/testing/) 
+allows calling sync and async commands. However, when the test method is async, `AsyncCliRunner` should be used to avoid
+issues with running multiple event loops.
+
+```python
+from async_typer.testing import AsyncCliRunner
+from .main import app
+
+runner = AsyncCliRunner()
+
+async def test_async_command():
+    result = runner.invoke(app, ["--name", "Ada"])
+    assert result.exit_code == 0
+```
 
 ## Migrating from 0.2.x
 
