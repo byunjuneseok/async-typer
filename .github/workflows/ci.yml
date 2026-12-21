@@ -16,7 +16,7 @@ jobs:
         # async-typer mirrors the typer version it targets, so this axis lists
         # every typer release the current version claims to support. Keep it in
         # sync with the `typer` constraint in pyproject.toml.
-        typer-version: ["0.27.2"]
+        typer-version: ["0.29.0"]
     steps:
       - uses: actions/checkout@v6
 

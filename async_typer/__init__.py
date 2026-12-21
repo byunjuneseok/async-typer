@@ -34,7 +34,7 @@ from typer import (
 
 from .async_typer import AsyncTyper, EventHandler, EventType
 
-__version__ = "0.27.2"
+__version__ = "0.29.0"
 
 __all__ = [
     # Re-exported from typer for drop-in convenience.
